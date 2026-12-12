@@ -89,21 +89,26 @@ and Motohashi (TM) then derived the large-$\ell$ even-parity dispersion relation
 class of such solutions~\cite{TakahashiMotohashi2021}. They found that one squared angular
 propagation speed is negative near the horizon, a gradient instability. Their analysis is done in
 Lemaître coordinates, and they note that the conclusion might change in other coordinates,
-citing BCEL~\cite{TakahashiMotohashi2021}. A coordinate caveat of this kind had been raised
+citing BCEL~\cite{TakahashiMotohashi2021}. Earlier, Khoury, Trodden and Wong had found, also in
+Lemaître coordinates, gradient instabilities in the decoupling limit and at $\ell=1$ for
+Schwarzschild black holes with a linearly time-dependent scalar in general shift-symmetric
+Horndeski theory~\cite{KhouryTroddenWong2020}; they do not treat the BC solution or the question of
+hyperbolicity. A coordinate caveat of this kind had been raised
 earlier~\cite{MotohashiMinamitsuji2019}, and it is repeated in later work~\cite{SireraNoller2024}.
 
 In this paper we close that caveat at the level of the principal symbol. The tool is the notion
 of a hyperbolic polynomial~\cite{Garding1959}, which Reall has advocated as the
 gauge-invariant test of hyperbolicity for theories with second-order equations of
 motion~\cite{Reall2021}. The characteristic set of the linearised equations is a covariant
-object. If the characteristic polynomial at a point is hyperbolic with respect to no covector,
-then no choice of time function gives a hyperbolic problem near that point.
+object. If the gauge-invariant characteristic polynomial at a point is hyperbolic with respect to
+no covector, then no formulation whose characteristic determinant contains it is hyperbolic near
+that point, whatever time function is chosen.
 
 \paragraph*{What is known.}
 The mechanism in its decoupled form is in print. Reall, Tanahashi and Way showed that for small
 Lovelock black holes one decoupled sector of perturbations has negative angular speed squared
 near the horizon, that the theory is then not hyperbolic there, and that the stability problem is
-ill-posed~\cite{ReallTanahashiWay2014}. Sawicki, Trenkler and Vikman proved that a system with a
+ill-posed~\cite{ReallTanahashiWay2014}. Sawicki, Trenkler and Vikman state that a system with a
 factorised principal symbol is weakly hyperbolic in some frame if and only if the cones of its
 factors share a timelike covector. Non-factorised symbols are outside their scope; they refer
 them to the general framework of Ref.~\cite{RaetzelRiveraSchuller2011}. BCEL's criterion is likewise formulated for decoupled
@@ -179,8 +184,9 @@ In particular, if $\det W<0$ and $W_{12}\neq0$, then $P$ is hyperbolic with resp
 covector.
 \end{theorem}
 
-Case (b) is the decoupled exception: two Lorentzian cones, one of them with the angular
-directions timelike, that share a time direction. When $W_{12}=0$ the theorem reduces to the
+Case (b) is the decoupled exception: two Lorentzian cones that share a time direction, one of
+which ($K_1\omega^{2}-G_1k^{2}+|W_{11}||\bfl|^{2}$) has the radial covector as its only
+odd-sign direction, the angular directions having the sign of $\omega$. When $W_{12}=0$ the theorem reduces to the
 factorised statements of Refs.~\cite{ReallTanahashiWay2014,SawickiTrenklerVikman2024}. The
 content beyond those references is the coupled case. After a simultaneous congruence, $K$ and $G$
 can be taken diagonal, so diagonality is no restriction. The condition $W_{22}>0$, by contrast,
@@ -332,7 +338,8 @@ horizon $r_h$ and the interior.
 Up to a total derivative, $\beta G^{\mu\nu}\phi_\mu\phi_\nu=\beta[XR+(\Box\phi)^{2}
 -\phi_{\mu\nu}\phi^{\mu\nu}]$ with $X=-\phi_\mu\phi^{\mu}/2$, so the model is Horndeski with
 $G_4=\zeta+\beta X$ and $G_2=2\eta X-2\Lambda$. We take the metric field equations of general
-Horndeski theory from Ref.~\cite{KobayashiYamaguchiYokoyama2011}, specialise them, and derive
+Horndeski theory from Ref.~\cite{KobayashiYamaguchiYokoyama2011} (App.~B), transcribed from a
+secondary summary rather than from the typeset original, specialise them, and derive
 the scalar equation, $E_\phi=\eta\Box\phi-\beta G^{\mu\nu}\phi_{\mu\nu}$, directly. Because the
 outcome rests on these equations, we checked them independently of the citation:
 the BC solution satisfies all ten metric equations and $E_\phi=0$, and a wrong bare $\Lambda$
@@ -343,6 +350,9 @@ generic point of a generic background the principal symbol annihilates pure-gaug
 perturbations, obeys the principal Bianchi identity and is symmetric. Six deliberate errors
 planted in the field equations are each caught by these checks; one of them preserves the
 Bianchi identity, gauge invariance and symmetry, and is caught only by the first three checks.
+The off-shell check covers four components on a static ansatz; the $tr$ component is not checked
+off shell. The strongest check is external: the resulting quartic agrees in all six monomials
+with TM's independently derived symbol (see the comparison at the end of Sec.~\ref{sec:bc}).
 
 Let $\mathcal{P}(\xi)$ be the $11\times11$ principal symbol acting on $(h_{\mu\nu},\delta\phi)$,
 evaluated in the Lemaître frame. Pure-gauge perturbations $h=\xi\otimes Y+Y\otimes\xi$ span a
@@ -350,9 +360,11 @@ four-dimensional kernel. For $\hw\neq0$ every perturbation is gauge-equivalent t
 with $h_{\tau a}=0$, and the equations $\mathcal{E}_{\tau a}$ follow from the others by the
 principal Bianchi identity. The resulting $7\times7$ symbol has determinant
 \begin{equation}
-\det\mathcal{P}_7=C\,\hw^{8}\,Q_2\,Q_4,\qquad C\neq0,
+\det\mathcal{P}_7=C\,\hw^{8}\,Q_2\,Q_4,\qquad C=-\frac{\Leff u^{2}\zeta^{7}(u-2)^{5}}{512\,q^{2}}\neq0,
 \label{eq:factor}
 \end{equation}
+with $Q_2$ and $Q_4$ normalised to leading coefficient 1 in $\hw$ ($C$ computed at $\hk_\varphi=0$;
+it vanishes nowhere in the window~\eqref{eq:window}),
 so on $\hw\ne0$, $Q_2Q_4=0$ exactly where $\mathcal{P}$ has a kernel beyond gauge. The identity
 \eqref{eq:factor} is exact in all background and covector variables for $\hk_\varphi=0$. The frame
 data are invariant under rotations in the $\theta$--$\varphi$ plane, so $Q_2$ and $Q_4$ depend on
@@ -364,7 +376,9 @@ with generic $\hk_\varphi$:
 $\hk_\rho^{8}$ and $\hk_\theta^{8}$, with the same constant;
 \item at a generic real covector $\mathcal{P}$ has rank 7.
 \end{itemize}
-$Q_2Q_4$ is therefore the gauge-invariant characteristic polynomial, of degree six. This agrees
+$Q_2Q_4$ is therefore the gauge-invariant characteristic polynomial, of degree six. For
+$\hw\neq0$ this holds at every background point; on $\hw=0$ it rests on the two exact points
+above. Theorems~\ref{thm:bc} and~\ref{prop:growth} use only $\hw\neq0$. This agrees
 with the structure found by Reall~\cite{Reall2021}. Numerically, the rank on $Q_4=0$ is 6,
 including at complex $\hw$, so there is exactly one physical direction there.
 
@@ -413,7 +427,8 @@ At each $r>0$ the following are equivalent: (i) the characteristic polynomial $Q
 hyperbolic with respect to no covector at that point; (ii) $Q_4$ is hyperbolic with respect to no
 covector; (iii) $\det W<0$; (iv) $c_{\theta,-}^{2}<0<c_{\theta,+}^{2}$; (v) $\sigma(r)>\sigma_*$;
 (vi) $r<r_*$. Moreover $1/3<\sigma_*<1$, so $r_*>\rmax$, and the non-hyperbolic set is the single
-interval $0<r<r_*$, which contains the horizon and the interior.
+interval $0<r<r_*$. When $9\Leff\mu^{2}<4$, so that the event horizon $r_h$ exists, this
+interval contains it and the interior.
 \end{theorem}
 
 \begin{proof}
@@ -491,7 +506,9 @@ $Q_4$. Our covariant derivation therefore confirms, for this model, that their r
 Lagrangian carries the characteristic set of the full linearised equations. The polynomial
 (4.29), as printed in arXiv v1/v2, coincides with $\det(x-W)$ when the derivative $A'$ in its
 first bracket is read as $\dd A/\dd r$; read as $\partial_\rho$, that coefficient differs from
-ours by a factor $\sqrt{1-A}$. This affects neither TM's sign statements nor their
+ours by a factor $\sqrt{1-A}$. With TM's stated convention for $A'$, the printed first bracket
+therefore differs by that factor from what their own Eqs.~(4.23) and (4.27) give. This affects
+neither TM's sign statements nor their
 conclusions, which do not depend on that factor. Throughout, Ref.~\cite{TakahashiMotohashi2021}
 is cited from its arXiv version (v2). Our results use the covariant symbol only.
 
@@ -633,8 +650,10 @@ the case here, at any radius and for any mass: the canonical and Horndeski contr
 scalar's principal part cancel exactly (Sec.~\ref{sec:symbol}), and the scalar propagates only
 through its mixing with the metric. There is therefore no conflict with those theorems.
 
-The physical reading of our result is this. Near its horizon, in any slicing, the BC black hole
-has no hyperbolic formulation of its linear perturbations in this theory. Under the conditions
+The physical reading of our result is this. Near its horizon, in any slicing, the gauge-invariant
+characteristic polynomial of the BC black hole's linear perturbations is hyperbolic with respect
+to no covector, so no formulation whose characteristic determinant contains $Q_2Q_4$ is
+hyperbolic there. Under the conditions
 of Sec.~\ref{sec:meaning}, its linearised Cauchy problem is ill-posed. The result is not a
 prediction of a specific growth rate. Related strong-coupling statements are in the literature.
 For a stealth subclass that does not include BC, de Rham and Zhang find infinite strong
@@ -642,7 +661,9 @@ coupling~\cite{deRhamZhang2019}. TM discuss strong coupling for the class that i
 BC~\cite{TakahashiMotohashi2021}.
 
 Two known features of the model fix its observational context. First,
-$\cgw^{2}=(2+u)/(2-u)\neq1$ for $u\ne0$. Second, near a small black hole
+$\cgw^{2}=(2+u)/(2-u)\neq1$ for $u\ne0$; as BCEL note, whether this is excluded by observation
+depends on how matter couples to the metric, and a disformal matter coupling can restore equal
+speeds of gravity and light~\cite{BCEL2018PRD}. Second, near a small black hole
 $\csw^{2}=(2-3u)\sigma/(2-u)\gg1$, since $\sigma(r_h)=1/(\Leff r_h^{2})$. Natural next steps are:
 \begin{itemize}
 \item a covariant symbol for the beyond-Horndeski $c_T=1$ family, which would either turn the

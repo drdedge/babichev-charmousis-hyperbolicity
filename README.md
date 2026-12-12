@@ -64,14 +64,14 @@ in `PseudoRiemannian/Matter/Horndeski/LaguerreQuartic.lean` there.
 | 6 | Witness polynomial f(t) = det(tS − W), Eq. (4) | S | F11 S1, S2 |
 | 7 | Sectors T, R: product of roots det W/(S₁S₂) < 0 | S | F11 S3 |
 | 8 | Sector M: edge arguments with t* | S | F11 S4 |
-| 9 | Crossing covector, Eq. (5): X, Y > 0, X/Y ∈ (c₂², c₁²] | S | F11 S5 |
+| 9 | Crossing covector, Eq. (5): U, V > 0, U/V ∈ (c₂², c₁²] | S | F11 S5 |
 | 10 | Eq. (6): p(0) = −W₁₂², p′(0) = 0, p″(0) = 2α₁α₂; signs α₁ < 0 < α₂ | S + P | F11 S6 (signs: P) |
 | 11 | Laguerre identity, Eq. (7), and the obstruction | **L** | `laguerre_rootedQuartic_eq`, `not_rootedQuartic_of_neg_local_max` in `LaguerreQuartic.lean` of the software record; both in its `Test/Audit.lean` (standard axioms only). F11 S7 also checks the identity symbolically |
 | 12 | Witness lines in the ordered sector at sample points r < r_max and r_max < r < r* | N | F11 N12 |
 | 13 | BC as Horndeski with G₄ = ζ + βX, K = 2ηX − 2Λ; scalar equation E_φ (Sec. III B) | S | F12 part 1 |
 | 14 | Field-equation checks: background, wrong-Λ negative control, off-shell (4 components), FLRW, gauge kernel, Bianchi, symmetry | S | F12 part 1. The Kobayashi–Yamaguchi–Yokoyama App. B terms were transcribed from a secondary summary; their correctness rests on these checks, not on the citation |
 | 15 | Six mutation tests; the Bianchi-preserving one is caught only by the background, off-shell and FLRW checks | S | F13 PART D |
-| 16 | Factorisation det 𝒫₇ = C ω̂⁸ Q₂ Q₄ (Eq. 8) | S | F12 part 3; F13 PART A (generic k̂_φ) |
+| 16 | Factorisation det 𝒫₇ = C ω̂⁸ Q₂ Q₄ (Eq. 8), with C = −Λ_eff u² ζ⁷ (u−2)⁵/(512 q²) ≠ 0 for monic Q₂, Q₄ | S | F12 part 3; F13 PART A (generic k̂_φ). C is the ω̂¹⁴ coefficient of the product of the odd and even block determinants printed in `F12_bc_covariant_symbol.log` (k̂_φ = 0), extracted with SymPy |
 | 17 | ω̂⁸ is gauge; the complements h_ρa = 0, h_θa = 0 give the same Q₂Q₄ with the same constant | P + S | Argument in the paper (P); F13 PART A (S, at two exact background points) |
 | 18 | Rank 7 of the 11 × 11 symbol at a generic real covector | S | F13 PART A |
 | 19 | Rank 6 on Q₄ = 0, including complex ω̂ | N | F13 PART A |
