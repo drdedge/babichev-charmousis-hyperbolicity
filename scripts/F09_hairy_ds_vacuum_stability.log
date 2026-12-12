@@ -1,0 +1,12 @@
+﻿(1) E from reduced Lagrangian: 18*H**2*X*beta - 6*H**2*zeta + 2*Lambda + 2*X*eta
+    J = 2*(3*H**2*beta + eta)*Derivative(phi(t), t)
+(2) H^2 = -eta/(3*beta)   X = Lambda/(2*eta) + zeta/(2*beta)   q^2/2 (BC) = Lambda/(2*eta) + zeta/(2*beta)
+(3) G_T = -zeta*(u - 2)   matches expected: True
+(3) F_T = zeta*(u + 2)   matches expected: True
+(3) G_S = -12*u**2*zeta*(u - 2)/(3*u - 2)**2   matches expected: True
+(3) F_S = -4*u**2*zeta/(3*u - 2)   matches expected: True
+    c_s^2 = (3*u - 2)/(3*(u - 2))
+    Theta on background = -H*zeta*(3*u - 2)  (vanishes at u = 2/3: F_S changes sign through a pole)
+(4) stability set (zeta > 0): (-2 < u) & (u < 2/3) & (u < 2) & Ne(u, 0) & ((u < 0) | ((0 < u) & (u < 2/3)) | ((2/3 < u) & (u < 2)))
+    BCEL window (-2, 0) U (0, 2/3): Union(Interval.open(-2, 0), Interval.open(0, 2/3))  equal: True
+ALL CHECKS PASSED

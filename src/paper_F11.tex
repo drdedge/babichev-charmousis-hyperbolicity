@@ -1,0 +1,685 @@
+% paper_F11.tex (revtex4-2, PRD style). Claim-to-evidence map: README.md.
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Leff}{\Lambda_{\mathrm{eff}}}
+\newcommand{\csw}{c_{\mathrm{SW}}}
+\newcommand{\cgw}{c_{\mathrm{GW}}}
+\newcommand{\rmax}{r_{\mathrm{max}}}
+\newcommand{\bfl}{\boldsymbol{\ell}}
+\newcommand{\hw}{\hat\omega}
+\newcommand{\hk}{\hat k}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\repourl}{\url{https://github.com/drdedge/pseudo-riemannian-lean}}
+\newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25128119}{10.5281/zenodo.25128119}}
+\newcommand{\fdataurl}{\url{https://github.com/drdedge/babichev-charmousis-hyperbolicity}}
+
+\begin{document}
+
+\title{The near-horizon gradient instability of the Babichev--Charmousis black hole
+is a loss of hyperbolicity in every slicing}
+
+\author{David S. Edgeley}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+Even-parity perturbations of the Babichev--Charmousis black hole, a Schwarzschild--de~Sitter
+solution with a linearly time-dependent scalar found in a self-tuning scalar-tensor model, have a
+negative squared angular propagation speed near the horizon. This was found in Lemaître
+coordinates, and whether it survives a change of slicing has been left open. We show that it
+does, at the level of the principal symbol. First, we prove an elementary algebraic lemma. Take
+two modes with positive kinetic and radial coefficients, coupled at principal order through a
+symmetric angular block $W$ with $W_{22}>0$, and at least two angular variables. Their principal
+polynomial $\det(\omega^{2}K-k^{2}G-|\bfl|^{2}W)$ is hyperbolic with respect to some covector if
+and only if $\det W\ge0$, apart from one decoupled exception. The coupled case includes a sector
+in which the decoupled system would be hyperbolic and the coupling alone destroys hyperbolicity.
+Second, we derive the principal symbol of the linearised field equations covariantly and check
+its gauge structure. We show that the gauge-invariant characteristic polynomial is hyperbolic
+with respect to no covector exactly on an interval $0<r<r_{*}$, given in closed form, that
+contains the horizon. In every slicing, therefore, frozen-coefficient modes that are not pure
+gauge grow at a rate unbounded in the wave number. The decoupled form of this mechanism is due
+to Reall, Tanahashi and Way.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Shift-symmetric Horndeski theories~\cite{Horndeski1974} admit black holes dressed with a scalar
+that grows linearly in time, $\phi=qt+\psi(r)$~\cite{BabichevCharmousis2014}. In the model of
+Babichev and Charmousis (BC), with action
+\begin{equation}
+S=\int\dd^{4}x\sqrt{-g}\,\bigl[\zeta R-\eta(\partial\phi)^{2}+\beta G^{\mu\nu}\phi_{\mu}\phi_{\nu}
+-2\Lambda\bigr],
+\label{eq:action}
+\end{equation}
+the metric is Schwarzschild--de~Sitter with an effective cosmological constant
+$\Leff=-\eta/\beta$ that does not depend on the bare $\Lambda$. This is the black-hole version of
+the self-tuning mechanism~\cite{CCPS2012,BabichevCharmousis2014}; whether the stable solutions
+actually self-tune is discussed in Sec.~\ref{sec:bc}.
+
+Stability analyses of such solutions have depended on the slicing in a way that has caused
+confusion. From odd-parity perturbations, Ogawa, Kobayashi and Suyama concluded that the known
+black holes with scalar hair linear in time are unstable or presumably strongly
+coupled~\cite{OgawaKobayashiSuyama2016}. Babichev, Charmousis, Esposito-Farèse and Lehébel (BCEL)
+then showed that a Hamiltonian unbounded from below in one slicing need not signal an instability,
+and proposed a criterion based on the causal cones of the effective metrics of the decoupled
+modes~\cite{BCEL2018PRD}; with it they found a parameter window in which the odd-parity and
+monopole perturbations of the BC solution are stable~\cite{BCEL2018PRL,BCEL2018PRD}. Takahashi
+and Motohashi (TM) then derived the large-$\ell$ even-parity dispersion relation for a broad
+class of such solutions~\cite{TakahashiMotohashi2021}. They found that one squared angular
+propagation speed is negative near the horizon, a gradient instability. Their analysis is done in
+Lemaître coordinates, and they note that the conclusion might change in other coordinates,
+citing BCEL~\cite{TakahashiMotohashi2021}. A coordinate caveat of this kind had been raised
+earlier~\cite{MotohashiMinamitsuji2019}, and it is repeated in later work~\cite{SireraNoller2024}.
+
+In this paper we close that caveat at the level of the principal symbol. The tool is the notion
+of a hyperbolic polynomial~\cite{Garding1959}, which Reall has advocated as the
+gauge-invariant test of hyperbolicity for theories with second-order equations of
+motion~\cite{Reall2021}. The characteristic set of the linearised equations is a covariant
+object. If the characteristic polynomial at a point is hyperbolic with respect to no covector,
+then no choice of time function gives a hyperbolic problem near that point.
+
+\paragraph*{What is known.}
+The mechanism in its decoupled form is in print. Reall, Tanahashi and Way showed that for small
+Lovelock black holes one decoupled sector of perturbations has negative angular speed squared
+near the horizon, that the theory is then not hyperbolic there, and that the stability problem is
+ill-posed~\cite{ReallTanahashiWay2014}. Sawicki, Trenkler and Vikman proved that a system with a
+factorised principal symbol is weakly hyperbolic in some frame if and only if the cones of its
+factors share a timelike covector. Non-factorised symbols are outside their scope; they refer
+them to the general framework of Ref.~\cite{RaetzelRiveraSchuller2011}. BCEL's criterion is likewise formulated for decoupled
+modes~\cite{BCEL2018PRD}. Reall showed that the characteristic polynomial of a Horndeski theory
+on any background factorises as a quadratic times a quartic in which the scalar and graviton
+polarisations mix, and proved hyperbolicity at weak coupling~\cite{Reall2021}
+(see also Refs.~\cite{PapalloReall2017,KovacsReall2020}). For static scalar hair, Minamitsuji,
+Takahashi and Tsujikawa state that the even-parity propagation speeds do not depend on the
+choice of gauge and coordinates, and set the time-dependent case
+aside~\cite{MinamitsujiTakahashiTsujikawa2022}.
+
+\paragraph*{What this paper adds.}
+\begin{enumerate}
+\item An elementary lemma (Theorem~\ref{thm:lemma}) for two modes coupled at principal order. It
+covers a sector where the decoupled modes share a time direction and the principal-order
+coupling alone destroys hyperbolicity. For the BC black hole with $\beta q^{2}/\zeta<0$ this is
+the case that occurs near the horizon. We did not find the lemma stated elsewhere; its
+ingredients are standard, and we present it as elementary.
+\item Its application to the BC black hole across the parameter window, with a principal symbol
+derived covariantly from the field equations and checked for gauge structure
+(Theorem~\ref{thm:bc}). The non-hyperbolic region is the interval $0<r<r_{*}$, with $r_{*}$ in
+closed form.
+\item The resulting closure of TM's slicing caveat for this model: linearly, at principal
+order, the near-horizon gradient instability is a loss of hyperbolicity in every slicing
+(Sec.~\ref{sec:meaning}).
+\item The connection between this instability and the Lovelock result of
+Ref.~\cite{ReallTanahashiWay2014}, which we did not find drawn in the literature on these
+solutions.
+\end{enumerate}
+We do not claim as new the implication ``cones with no common time direction $\Rightarrow$ no
+hyperbolic slicing''; that is Refs.~\cite{ReallTanahashiWay2014,SawickiTrenklerVikman2024,Reall2021}.
+
+%=====================================================================================
+\section{A coupled two-mode lemma}
+\label{sec:lemma}
+
+\begin{definition}[\cite{Garding1959}; see also~\cite{Reall2021}]
+A homogeneous real polynomial $P$ on $\mathbb{R}^{N}$ is \emph{hyperbolic with respect to}
+$\xi_0$ if $P(\xi_0)\neq0$ and, for every $\xi\in\mathbb{R}^{N}$, all roots of
+$\lambda\mapsto P(\xi+\lambda\xi_0)$ are real.
+\end{definition}
+
+If $P$ is hyperbolic with respect to $\xi_0$, let
+$\Gamma=\{\xi:P(\xi+t\xi_0)\neq0\text{ for all }t\ge0\}$. Gårding proved that $\Gamma$ is
+convex and that $P$ is hyperbolic with respect to every point of $\Gamma$
+(Ref.~\cite{Garding1959}, Theorem~2). We
+also use that $\Gamma$ is the connected component of $\{P\neq0\}$ containing $\xi_0$. Indeed,
+$\Gamma$ is convex, hence connected, and contains $\xi_0$. The roots of $t\mapsto P(\xi+t\xi_0)$ are real, and
+they depend continuously on $\xi$ because the leading coefficient $P(\xi_0)$ does not vanish.
+For $\xi\in\Gamma$ they are all negative. So $\Gamma$ is open, and it is closed in $\{P\neq0\}$:
+at a limit point $\xi$ with $P(\xi)\ne0$ the roots are $\le0$ and none is $0$.
+
+Consider covectors $(\omega,k,\bfl)\in\mathbb{R}^{2+n}$ and the quartic
+\begin{equation}
+P(\omega,k,\bfl)=\det\bigl[\omega^{2}K-k^{2}G-|\bfl|^{2}W\bigr],
+\label{eq:P}
+\end{equation}
+with $K=\mathrm{diag}(K_1,K_2)$ and $G=\mathrm{diag}(G_1,G_2)$ positive definite,
+$W=\bigl(\begin{smallmatrix}W_{11}&W_{12}\\W_{12}&W_{22}\end{smallmatrix}\bigr)$ symmetric with
+$W_{22}>0$, and $c_i^{2}=G_i/K_i$.
+It is the principal polynomial of two modes with radial speeds $c_1,c_2$ that are coupled
+through the angular block $W$.
+
+\begin{theorem}
+\label{thm:lemma}
+Let $n\ge2$. The polynomial~\eqref{eq:P} is hyperbolic with respect to some covector if and only
+if
+\begin{enumerate}
+\item[(a)] $\det W\ge0$, or
+\item[(b)] $W_{12}=0$, $W_{11}<0$ and $c_1>c_2$.
+\end{enumerate}
+In particular, if $\det W<0$ and $W_{12}\neq0$, then $P$ is hyperbolic with respect to no
+covector.
+\end{theorem}
+
+Case (b) is the decoupled exception: two Lorentzian cones, one of them with the angular
+directions timelike, that share a time direction. When $W_{12}=0$ the theorem reduces to the
+factorised statements of Refs.~\cite{ReallTanahashiWay2014,SawickiTrenklerVikman2024}. The
+content beyond those references is the coupled case. After a simultaneous congruence, $K$ and $G$
+can be taken diagonal, so diagonality is no restriction. The condition $W_{22}>0$, by contrast,
+is a hypothesis and not a normalisation; it holds in the application.
+
+\begin{proof}
+\emph{If.} In case (a), $W_{22}>0$ and $\det W\ge0$ give $W\succeq0$. Along
+$\xi+\lambda(1,0,\mathbf{0})$ the roots are $(\omega+\lambda)^{2}=T$, where $T$ solves
+$\det(TK-N)=0$ with $N=k^{2}G+|\bfl|^{2}W\succeq0$. These are the eigenvalues of the
+symmetric matrix $K^{-1/2}NK^{-1/2}\succeq0$, so they are real and non-negative, and $\lambda$ is
+real; and $P(1,0,\mathbf{0})=K_1K_2\neq0$. In case (b), $P$ is the product of
+$K_1\omega^{2}-G_1k^{2}+|W_{11}||\bfl|^{2}$, whose only negative direction is $k$, and
+$K_2\omega^{2}-G_2k^{2}-W_{22}|\bfl|^{2}$, whose only positive direction is $\omega$. A real
+quadratic form with exactly one eigenvalue of one sign is hyperbolic with respect to any
+covector on which it takes that sign. A covector $(a,b,\mathbf{0})$ with $c_2<a/b<c_1$ has this
+property for both factors. A product of polynomials that are each hyperbolic with respect to the
+same covector is hyperbolic with respect to it, so $P$ is hyperbolic with respect to
+$(a,b,\mathbf{0})$ (Ref.~\cite{Garding1959}, p.~958, for both facts).
+
+\emph{Only if.} Assume $\det W<0$ and not (b). Suppose, for a contradiction, that $P$ is
+hyperbolic with respect to $\xi_0=(a,b,\bfl_0)$, and let $\Gamma$ be its cone.
+
+\emph{Reduction.} Let $\mathcal{R}_\theta$, $\theta\in[0,\pi]$, be a rotation in a plane of
+$\mathbb{R}^{n}$ containing $\bfl_0$ with $\mathcal{R}_\pi\bfl_0=-\bfl_0$; this needs $n\ge2$. Since $P$
+depends on $\bfl$ only through $|\bfl|$, the path $(a,b,\mathcal{R}_\theta\bfl_0)$ stays in $\{P\ne0\}$, so
+$(a,b,-\bfl_0)\in\Gamma$. By convexity $(a,b,\mathbf{0})\in\Gamma$. (If $\bfl_0=\mathbf{0}$ there
+is nothing to do.) So we may take $\bfl_0=\mathbf{0}$, with
+$P(a,b,\mathbf{0})=S_1S_2\neq0$, where $S_i=K_ia^{2}-G_ib^{2}$. Since $\Gamma\subset\{P\neq0\}$,
+this excludes $(a,b)=(0,0)$ and the lines $|a/b|=c_i$.
+
+\emph{Sectors.} In the plane $\bfl=\mathbf{0}$ the lines $|\omega/k|=c_1,c_2$ bound open sectors.
+Each is a connected subset of $\{P\ne0\}$, so it lies in $\Gamma$ as soon as one of its points
+does. Since $P$ is even in $\omega$ and in $k$, it suffices to consider $a,b\ge0$ and three
+sectors: T, where $S_1,S_2>0$; R, where $S_1,S_2<0$; and M, where $S_1S_2<0$ (empty if
+$c_1=c_2$).
+
+\emph{Witness lines.} For a unit $\mathbf{e}\in\mathbb{R}^{n}$, on the line
+$(0,0,\mathbf{e})+\lambda\xi_0$ we have $P=f(\lambda^{2})$ with
+\begin{equation}
+f(t)=\det(tS-W)=S_1S_2t^{2}-(S_1W_{22}+S_2W_{11})t+\det W,
+\label{eq:f}
+\end{equation}
+$S=\mathrm{diag}(S_1,S_2)$. A root $t\notin[0,\infty)$ gives a non-real $\lambda$.
+
+\emph{Sectors T and R.} The product of the roots of $f$ is $\det W/(S_1S_2)<0$, so $f$ has a
+negative root.
+
+\emph{Sector M with $S_1>0>S_2$} (this is M when $c_1<c_2$). Approach the edge $S_2\to0^-$,
+where $S_1\to b^{2}K_1(c_2^{2}-c_1^{2})>0$. Put $t_*=2\det W/(S_1W_{22})<0$. Then
+$f(t_*)=-\det W+S_2(S_1t_*^{2}-W_{11}t_*)>0$ for $|S_2|$ small, while $f(0)=\det W<0$, so $f$
+has a root in $(t_*,0)$. Hence $P$ is not hyperbolic with respect to points of M near the edge,
+and therefore with respect to no point of M.
+
+\emph{Sector M with $S_1<0<S_2$} (M when $c_1>c_2$). If $W_{11}>0$, the same argument at the
+edge $S_1\to0^-$ with $t_*=2\det W/(S_2W_{11})$ applies. Otherwise $W_{11}\le0$, and then
+$W_{12}\ne0$: if $W_{11}=0$ because $\det W<0$, and if $W_{11}<0$ because (b) fails. In this
+sector the witness lines through $(0,0,\mathbf{e})$ need not detect anything, and we use a
+different base point. Solve
+\begin{equation}
+K_1U-G_1V=W_{11},\qquad K_2U-G_2V=W_{22}
+\label{eq:crossing}
+\end{equation}
+for $U,V$. The determinant is $K_1K_2(c_1^{2}-c_2^{2})>0$, and with $m=-W_{11}\ge0$,
+\begin{align*}
+U&=\frac{mG_2+W_{22}G_1}{K_1K_2(c_1^{2}-c_2^{2})}>0,\\
+\frac{U}{V}&=\frac{mG_2+W_{22}G_1}{mK_2+W_{22}K_1}\in(c_2^{2},c_1^{2}].
+\end{align*}
+Let $\xi_\times=(\sqrt U,\sqrt V,\mathbf{e})$; the positive square roots are chosen to match
+$a,b>0$ (at the crossing covector with $\omega$ reversed, $\alpha_1\alpha_2>0$). Both diagonal entries of the matrix in
+Eq.~\eqref{eq:P} vanish at $\xi_\times$, so on the line $p(\lambda)=P(\xi_\times+\lambda\xi_0)$,
+with $a,b>0$ and $c_2<a/b<c_1$,
+\begin{equation}
+p(0)=-W_{12}^{2}<0,\qquad p'(0)=0,\qquad p''(0)=2\alpha_1\alpha_2,
+\label{eq:crossingline}
+\end{equation}
+where $\alpha_i=2K_i\sqrt{V}\,b\,\bigl(\sqrt{U/V}\,(a/b)-c_i^{2}\bigr)$. From
+$c_2<\sqrt{U/V}\le c_1$ and $c_2<a/b<c_1$ we get $\alpha_1<0<\alpha_2$. The polynomial $p$ has
+degree four, with leading coefficient $P(\xi_0)\neq0$. If all its roots were real, Laguerre's
+inequality $p'^{2}-pp''\ge0$ would hold on $\mathbb{R}$; for a quartic
+$c\prod_{j}(\lambda-r_j)$ it reads
+\begin{equation}
+p'^{2}-pp''=c^{2}\sum_{i}\prod_{j\neq i}(\lambda-r_j)^{2}\ge0.
+\label{eq:laguerre}
+\end{equation}
+At $\lambda=0$, however, $p'^{2}-pp''=2W_{12}^{2}\alpha_1\alpha_2<0$. So $p$ has a non-real
+root. This holds at every point of M, not only near an edge.
+
+In every sector we have found a real line with direction $\xi_0$ on which $P$ has a non-real
+root, contradicting hyperbolicity.
+\end{proof}
+
+\paragraph*{Remarks.}
+(i) The reduction uses a rotation of the angular covector connected to the identity, so it
+needs $n\ge2$; in four dimensions the angular covector has $n=2$ components. We do not claim the
+statement for $n=1$.
+(ii) Step~\eqref{eq:crossingline} is where the coupling matters. In the ordered sector
+($c_1>c_2$, $W_{11}<0$) the decoupled system is case (b) and is hyperbolic; any $W_{12}\neq0$
+destroys this. Random sampling of lines is nearly blind to this effect at weak
+coupling, because the non-real roots sit on lines through the crossing covector $\xi_\times$.
+(iii) Identity~\eqref{eq:laguerre} and the resulting obstruction (a real quartic with
+$p(0)<0$, $p'(0)=0$, $p''(0)<0$ has a non-real root) are proved in Lean
+(Sec.~\ref{sec:verification}). The algebraic steps of the proof are checked in SymPy.
+
+%=====================================================================================
+\section{The Babichev--Charmousis black hole}
+\label{sec:bc}
+
+\subsection{Background}
+For the action~\eqref{eq:action}, write
+\begin{equation}
+u=\frac{\beta q^{2}}{\zeta},\qquad \eta=-\beta\Leff,\qquad \Lambda=\zeta(1-u)\Leff .
+\label{eq:params}
+\end{equation}
+The BC solution~\cite{BabichevCharmousis2014} is
+\begin{equation}
+\dd s^{2}=-A\,\dd t^{2}+\frac{\dd r^{2}}{A}+r^{2}\dd\Omega^{2},\qquad
+A=1-\frac{\mu}{r}-\frac{\Leff r^{2}}{3},
+\end{equation}
+with $\phi=qt+\psi(r)$ and $\psi'=q\sqrt{1-A}/A$. We take $\zeta>0$, $\Leff>0$, $\mu>0$ and
+\begin{equation}
+-2<u<\tfrac23,\qquad u\neq0 .
+\label{eq:window}
+\end{equation}
+When $9\Leff\mu^{2}<4$, $A$ has an event horizon $r_h$ and a cosmological horizon $r_c>r_h$.
+On the asymptotic de~Sitter vacuum ($\mu=0$), Eq.~\eqref{eq:window} is exactly the range in
+which tensor and scalar perturbations have positive kinetic and gradient coefficients. Outside it
+the vacuum is already unstable, which is why we impose it. With $\Lambda/\zeta=(1-u)\Leff$, it
+is the window of BCEL~\cite{BCEL2018PRL,BCEL2018PRD}: $\Lambda/(3\zeta)<\Leff<\Lambda/\zeta$ for
+$\beta<0$ ($-2<u<0$), and $\Lambda/\zeta<\Leff<3\Lambda/\zeta$ for $\beta>0$ ($0<u<2/3$). On
+this window, therefore, $\Leff$ lies within a factor of three of the bare value. BCEL concluded
+that in this model stability is incompatible with self-tuning~\cite{BCEL2018PRL,BCEL2018PRD}.
+Our results concern the solution on the window, and we use ``self-tuning'' only for the model.
+The function $1-A=\mu/r+\Leff r^{2}/3$
+is positive for all $r>0$, so Lemaître coordinates $(\tau,\rho,\theta,\varphi)$, with
+$\phi=q\tau$ and $\dd s^{2}=-\dd\tau^{2}+(1-A)\dd\rho^{2}+r^{2}\dd\Omega^{2}$, cover the region
+inside, on and outside the event horizon. We use the orthonormal coframe
+$(\dd\tau,\sqrt{1-A}\,\dd\rho,r\,\dd\theta,r\sin\theta\,\dd\varphi)$, write a covector as
+$(\hw,\hk_\rho,\hk_\theta,\hk_\varphi)$, and set
+\begin{equation}
+\sigma(r)=\frac{1-A}{\Leff r^{2}}=\frac{\mu}{\Leff r^{3}}+\frac13 .
+\label{eq:sigma}
+\end{equation}
+$\sigma$ decreases strictly from $+\infty$ to $1/3$, and $\sigma\ge1$ exactly where
+$\dd A/\dd r\ge0$, that is for $r\le\rmax=(3\mu/2\Leff)^{1/3}$, a region that contains the event
+horizon $r_h$ and the interior.
+
+\subsection{The principal symbol}
+\label{sec:symbol}
+Up to a total derivative, $\beta G^{\mu\nu}\phi_\mu\phi_\nu=\beta[XR+(\Box\phi)^{2}
+-\phi_{\mu\nu}\phi^{\mu\nu}]$ with $X=-\phi_\mu\phi^{\mu}/2$, so the model is Horndeski with
+$G_4=\zeta+\beta X$ and $G_2=2\eta X-2\Lambda$. We take the metric field equations of general
+Horndeski theory from Ref.~\cite{KobayashiYamaguchiYokoyama2011}, specialise them, and derive
+the scalar equation, $E_\phi=\eta\Box\phi-\beta G^{\mu\nu}\phi_{\mu\nu}$, directly. Because the
+outcome rests on these equations, we checked them independently of the citation:
+the BC solution satisfies all ten metric equations and $E_\phi=0$, and a wrong bare $\Lambda$
+does not; off shell, for $\dd s^{2}=-h\,\dd t^{2}+\dd r^{2}/f+c^{2}\dd\Omega^{2}$ and
+$\phi=qt+\psi(r)$ with $h,f,c,\psi$ arbitrary, four components agree with the Euler--Lagrange
+derivatives of the reduced action; the $k=0$ Friedmann constraint is reproduced; and at a
+generic point of a generic background the principal symbol annihilates pure-gauge
+perturbations, obeys the principal Bianchi identity and is symmetric. Six deliberate errors
+planted in the field equations are each caught by these checks; one of them preserves the
+Bianchi identity, gauge invariance and symmetry, and is caught only by the first three checks.
+
+Let $\mathcal{P}(\xi)$ be the $11\times11$ principal symbol acting on $(h_{\mu\nu},\delta\phi)$,
+evaluated in the Lemaître frame. Pure-gauge perturbations $h=\xi\otimes Y+Y\otimes\xi$ span a
+four-dimensional kernel. For $\hw\neq0$ every perturbation is gauge-equivalent to a unique one
+with $h_{\tau a}=0$, and the equations $\mathcal{E}_{\tau a}$ follow from the others by the
+principal Bianchi identity. The resulting $7\times7$ symbol has determinant
+\begin{equation}
+\det\mathcal{P}_7=C\,\hw^{8}\,Q_2\,Q_4,\qquad C\neq0,
+\label{eq:factor}
+\end{equation}
+so on $\hw\ne0$, $Q_2Q_4=0$ exactly where $\mathcal{P}$ has a kernel beyond gauge. The identity
+\eqref{eq:factor} is exact in all background and covector variables for $\hk_\varphi=0$. The frame
+data are invariant under rotations in the $\theta$--$\varphi$ plane, so $Q_2$ and $Q_4$ depend on
+the angular covector only through $\hk_\theta^{2}+\hk_\varphi^{2}$. We have also checked the
+following exactly at two background points ($u=-1$, $\sigma=49/2$ and $u=1/2$, $\sigma=27/25$),
+with generic $\hk_\varphi$:
+\begin{itemize}
+\item the complements $h_{\rho a}=0$ and $h_{\theta a}=0$ give the same $Q_2Q_4$, times
+$\hk_\rho^{8}$ and $\hk_\theta^{8}$, with the same constant;
+\item at a generic real covector $\mathcal{P}$ has rank 7.
+\end{itemize}
+$Q_2Q_4$ is therefore the gauge-invariant characteristic polynomial, of degree six. This agrees
+with the structure found by Reall~\cite{Reall2021}. Numerically, the rank on $Q_4=0$ is 6,
+including at complex $\hw$, so there is exactly one physical direction there.
+
+The scalar's own principal part vanishes on this background. In $E_\phi$ the
+$\delta\phi$--$\delta\phi$ block of the symbol is
+$(\eta g^{\mu\nu}-\beta G^{\mu\nu})\xi_\mu\xi_\nu=-\beta(G^{\mu\nu}+\Leff g^{\mu\nu})\xi_\mu\xi_\nu$,
+which is zero because $G_{\mu\nu}=-\Leff g_{\mu\nu}$ on Schwarzschild--de~Sitter. The scalar
+propagates only through its principal-order mixing with the metric.
+
+With $x=\hw^{2}$, $y=\hk_\rho^{2}$,
+$z=\hk_\theta^{2}+\hk_\varphi^{2}$, the odd-parity factor is
+$Q_2=x-\cgw^{2}(y+z)$ and the even-parity factor is
+\begin{equation}
+Q_4=(x-\csw^{2}y-w_1z)(x-\cgw^{2}y-w_2z)-w_{12}^{2}z^{2},
+\label{eq:Q4}
+\end{equation}
+with
+\begin{align}
+\csw^{2}&=\frac{(2-3u)\sigma}{2-u},\qquad \cgw^{2}=w_2=\frac{2+u}{2-u},\nonumber\\
+w_1&=\frac{(2-3u)(1-\sigma)}{2(2-u)},\qquad w_{12}^{2}=\frac{u^{2}(3\sigma-1)^{2}}{4\sigma(2-u)^{2}} .
+\label{eq:coeffs}
+\end{align}
+$Q_4$ is of the form~\eqref{eq:P} with $K=I$, $G=\mathrm{diag}(\csw^{2},\cgw^{2})$,
+$W=\bigl(\begin{smallmatrix}w_1&w_{12}\\w_{12}&w_2\end{smallmatrix}\bigr)$ and $n=2$, and
+\begin{equation}
+\det W=-\frac{N(\sigma)}{4\sigma(2-u)^{2}},
+\label{eq:detW}
+\end{equation}
+where $N(\sigma)=(3u^{2}-8u+8)\sigma^{2}+8(u-1)\sigma+u^{2}$. The squared angular propagation
+speeds $c_{\theta,\pm}^{2}$, as defined by TM~\cite{TakahashiMotohashi2021}, are the roots of
+$\det(x-W)=0$, i.e.\ of $Q_4$ at $y=0$, $z=1$.
+At $\mu=0$ ($\sigma=1/3$) one has $w_{12}=0$, $w_1=\csw^{2}$, and $Q_4$ factorises into two
+isotropic cones, as de~Sitter symmetry requires.
+
+\subsection{The non-hyperbolic region}
+
+\begin{theorem}
+\label{thm:bc}
+Let $u$ satisfy~\eqref{eq:window}, $\mu>0$, and
+\begin{equation}
+\sigma_*(u)=\frac{4(1-u)+(2-u)\sqrt{(2-3u)(2+u)}}{3u^{2}-8u+8},
+\label{eq:sigmastar}
+\end{equation}
+and $r_*^{3}=\mu/[\Leff(\sigma_*-1/3)]$.
+At each $r>0$ the following are equivalent: (i) the characteristic polynomial $Q_2Q_4$ is
+hyperbolic with respect to no covector at that point; (ii) $Q_4$ is hyperbolic with respect to no
+covector; (iii) $\det W<0$; (iv) $c_{\theta,-}^{2}<0<c_{\theta,+}^{2}$; (v) $\sigma(r)>\sigma_*$;
+(vi) $r<r_*$. Moreover $1/3<\sigma_*<1$, so $r_*>\rmax$, and the non-hyperbolic set is the single
+interval $0<r<r_*$, which contains the horizon and the interior.
+\end{theorem}
+
+\begin{proof}
+$Q_2$ is a Lorentzian quadratic, hyperbolic with respect to $\dd\tau$. A product is hyperbolic
+with respect to $\xi_0$ only if each factor is, so (ii)$\Rightarrow$(i); conversely, if $Q_4$
+were hyperbolic with respect to some covector, then by Theorem~\ref{thm:lemma} and $w_{12}\ne0$
+we would have $\det W\ge0$, hence $W\succeq0$, and the argument of case (a) applied to $Q_2Q_4$
+along $\dd\tau$ shows that $Q_2Q_4$ is hyperbolic with respect to $\dd\tau$. So (i)$\Leftrightarrow$(ii).
+On the window, $\csw^{2},\cgw^{2},w_2>0$, and $w_{12}^{2}>0$ because $u\neq0$ and
+$\sigma>1/3$; Theorem~\ref{thm:lemma} with $W_{12}\neq0$ gives (ii)$\Leftrightarrow$(iii).
+(iii)$\Leftrightarrow$(iv) since $c_{\theta,-}^{2}c_{\theta,+}^{2}=\det W$. For (v): the
+discriminant of $N$ is $4(2-3u)(2+u)(2-u)^{2}>0$, its leading coefficient is positive,
+$N(1/3)=4(3u-2)(u+2)/9<0$ and $N(1)=4u^{2}>0$. So $N$ has exactly one root above $1/3$, namely
+$\sigma_*$, it lies in $(1/3,1)$, and for $\sigma>1/3$, $\det W<0\Leftrightarrow N>0
+\Leftrightarrow\sigma>\sigma_*$. Finally (v)$\Leftrightarrow$(vi) because $\sigma$ is strictly
+decreasing.
+\end{proof}
+
+The region is shown in Fig.~\ref{fig:region}. Three further facts follow from Eqs.~\eqref{eq:coeffs} and~\eqref{eq:detW}.
+(a) For $\sigma\ge1$, $w_1\le0$ and $\det W\le-w_{12}^{2}<0$ directly. (b) Since
+$\csw^{2}-\cgw^{2}=[(2-3u)\sigma-(2+u)]/(2-u)$, for $u<0$ the whole region $\sigma\ge1$ has
+$\csw>\cgw$ and $w_1\le0$: the decoupled system would be hyperbolic there, and the coupling
+$w_{12}$ alone destroys hyperbolicity, through step~\eqref{eq:crossingline}. For $0<u<2/3$ the
+same step is used for $\sigma>(2+u)/(2-3u)$, and the edge argument for
+$1\le\sigma<(2+u)/(2-3u)$. (c) $\det W$ has a simple zero at $\sigma_*$, since $\sigma_*$ is the
+larger root of $N$ and $N'(\sigma_*)>0$, so $c_{\theta,-}^{2}$ passes through zero at $r_*$ and
+not through a pole. The point $r_*$ lies
+in the static region if and only if $\sigma_*>1/(\Leff r_c^{2})$, with $r_c$ the cosmological
+horizon; otherwise the whole static region is non-hyperbolic. As $u$ tends to either edge of the
+window, $\sigma_*\to1/3$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\columnwidth,height=0.66\columnwidth,
+  xmin=-2,xmax=0.6667,ymin=0.3,ymax=2.2,
+  xlabel={$u=\beta q^{2}/\zeta$},ylabel={$\sigma=(1-A)/(\Leff r^{2})$},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},
+  legend cell align=left]
+\addplot[name path=star,black,thick,domain=-1.9999:0.6666,samples=300]
+  {(4*(1-x)+(2-x)*sqrt(max((2-3*x)*(2+x),0)))/(3*x^2-8*x+8)};
+\addlegendentry{$\sigma_*(u)$}
+\addplot[black,dashed,domain=-2:0.6667] {1};
+\addlegendentry{$\sigma=1$ ($r=\rmax$)}
+\addplot[black,dotted,thick,domain=0.0001:0.4,samples=100] {(2+x)/(2-3*x)};
+\addlegendentry{$\csw=\cgw$}
+\addplot[name path=top,draw=none,domain=-2:0.6667] {2.2};
+\addplot[gray!25] fill between[of=star and top];
+\addplot[gray,thin,domain=-2:0.6667] {1/3};
+\node[font=\scriptsize,align=center] at (axis cs:-1.2,1.55) {not hyperbolic\\($r<r_*$)};
+\node[font=\scriptsize] at (axis cs:-1.2,0.45) {hyperbolic};
+\end{axis}
+\end{tikzpicture}
+\caption{The non-hyperbolic region of Theorem~\ref{thm:bc} (shaded), $\sigma>\sigma_*(u)$, across
+the window~\eqref{eq:window}. Since $\sigma$ decreases from $+\infty$ at $r\to0$ to $1/3$ at
+$r\to\infty$, this is the interval $0<r<r_*$. Above the dotted curve ($u>0$), and above
+$\sigma=1$ for $u<0$, the ordered-sector step~\eqref{eq:crossingline} of
+Theorem~\ref{thm:lemma} applies.}
+\label{fig:region}
+\end{figure}
+
+\paragraph*{Example.}
+For $u=-1$, the case of BCEL's Fig.~2~\cite{BCEL2018PRD}, $\sigma_*=(8+3\sqrt5)/19$ and
+$r_*^{3}=57\mu/[\Leff(5+9\sqrt5)]$. With BCEL's values ($\Leff=1/2$, $r_h=0.0094$) this gives
+$r_*=0.3494$, against $\rmax=0.3044$.
+
+\paragraph*{Comparison with Ref.~\cite{TakahashiMotohashi2021}.}
+TM obtained the large-$\ell$ even-parity symbol from a reduced two-field Lagrangian in Lemaître
+coordinates: kinetic and radial matrices in their Eqs.~(4.22) and (4.27), the angular matrix in
+Eq.~(4.23), and an angular dispersion polynomial in Eq.~(4.29) (equation numbers and formulas as
+printed in arXiv v1/v2). For the BC model, the quartic built from Eqs.~(4.22), (4.23) and (4.27),
+with TM's stated convention that a prime denotes $\partial_\rho$, coincides identically with
+$Q_4$. Our covariant derivation therefore confirms, for this model, that their reduced
+Lagrangian carries the characteristic set of the full linearised equations. The polynomial
+(4.29), as printed in arXiv v1/v2, coincides with $\det(x-W)$ when the derivative $A'$ in its
+first bracket is read as $\dd A/\dd r$; read as $\partial_\rho$, that coefficient differs from
+ours by a factor $\sqrt{1-A}$. This affects neither TM's sign statements nor their
+conclusions, which do not depend on that factor. Throughout, Ref.~\cite{TakahashiMotohashi2021}
+is cited from its arXiv version (v2). Our results use the covariant symbol only.
+
+%=====================================================================================
+\section{What fails, and in which sense}
+\label{sec:meaning}
+
+\begin{proposition}[frozen coefficients]
+\label{prop:growth}
+Fix $r<r_*$ and any covector $\nu$ with $Q_2Q_4(\nu)\ne0$. There are a real covector $\xi$ and a
+non-real $s$ with $Q_4(\xi+s\nu)=0$. The frozen-coefficient principal part of the linearised
+equations at that point has plane-wave solutions $e^{i\kappa(\xi+s\nu)\cdot\bar x}v$, $\kappa>0$, in
+local coordinates $\bar x$. They solve all eleven equations, are not pure gauge, and grow like
+$e^{\gamma\kappa\,\nu\cdot\bar x}$, with $\gamma=|\mathrm{Im}\,s|>0$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:bc} gives $\xi$ and $s$; since $Q_4$ is real we may take $\mathrm{Im}\,s<0$.
+Write $\Xi=\xi+s\nu$.
+\begin{itemize}
+\item \emph{$\hw(\Xi)\neq0$.} If $\nu_\tau\neq0$, this holds because $\mathrm{Im}\,s\neq0$. If
+$\nu_\tau=0$, the set of real $\xi$ for which $Q_4(\xi+s\nu)$ has a non-real root $s$ is open, so
+we may take $\xi_\tau\neq0$.
+\item \emph{A non-gauge solution.} By Eq.~\eqref{eq:factor}, $\det\mathcal{P}_7(\Xi)=0$
+(the identity is polynomial, so it holds at complex covectors). This gives a non-zero kernel
+vector $v$ with $h_{\tau a}=0$. It is not pure gauge, because the only pure-gauge perturbation
+with $h_{\tau a}=0$ is zero when $\hw\neq0$. The principal Bianchi identity then gives the
+equations $\mathcal{E}_{\tau a}$, so $v$ solves all eleven.
+\item \emph{Growth.} The rate $\gamma\kappa$ is unbounded as $\kappa\to\infty$.
+\end{itemize}
+\end{proof}
+
+The kernel at $\Xi$ is, numerically, exactly one dimension larger than the gauge directions
+(Sec.~\ref{sec:symbol}). The proposition holds for every candidate time covector $\nu$, so the
+growth is not an artefact of the slicing, and gauge plays no role in it. For each fixed $\ell$ the $(\tau,\rho)$ problem has a
+hyperbolic principal part; the failure is the lack of uniformity in $\ell$, as in
+Ref.~\cite{ReallTanahashiWay2014}.
+
+\paragraph*{Ill-posedness (conditional).}
+Lax proved the following for a linear first-order system $u_t=A\cdot u_x+Bu$ with analytic
+coefficients~\cite{Lax1957} (Theorem~2.1). Suppose some real combination $p\cdot A$ has a
+non-real simple eigenvalue at a point of the initial hyperplane. Then the Cauchy problem with
+$C^\infty$ data is not properly posed on any domain of that hyperplane containing the point. Lax
+also noted the extension to $C^\infty$ coefficients when solutions are unique. Mizohata removed
+the simplicity assumption for linear systems with $C^\infty$
+coefficients~\cite{Mizohata1961}. We have not consulted Mizohata's paper directly; for his
+result we rely on the account in Ref.~\cite{LernerNguyenTexier2018}. Together, the
+Lax--Mizohata theorems say that a well-posed non-characteristic initial-value problem for a
+linear first-order system is hyperbolic: its characteristic roots in the normal direction are
+real~\cite{LernerNguyenTexier2018}.
+
+Consider any gauge-fixed first-order reduction of the linearised equations whose characteristic
+determinant contains $Q_2Q_4$ as a factor, and whose constraints are satisfied by the modes of
+Proposition~\ref{prop:growth}. For such a reduction, the theorem gives ill-posedness, in this
+sense, of the Cauchy problem on any non-characteristic surface through a point with $r<r_*$, in
+every slicing. We do not exhibit such a reduction. Characteristic initial surfaces, constrained or
+elliptic-gauge formulations and other function classes are outside this statement. More
+generally, Reall judges any well-posed formulation improbable when the characteristic polynomial
+is not hyperbolic~\cite{Reall2021}.
+
+\paragraph*{Relation to the cone criteria.}
+The characteristic set $\{Q_2Q_4=0\}$ is covariant, and $\det W=0$ means that a covector
+tangent to the sphere is characteristic, which no re-slicing of the $(\tau,\rho)$ plane
+changes. When the symbol factorises, failure of hyperbolicity implies failure of BCEL's cone
+condition~\cite{BCEL2018PRD} and of the common-time condition of
+Ref.~\cite{SawickiTrenklerVikman2024}. The BC symbol, however, is coupled at principal order. At
+the single radius where $\csw=\cgw$ ($u>0$) it factorises; elsewhere those criteria are not
+defined, and Theorem~\ref{thm:lemma} replaces them.
+
+\begin{remark}[a $c_T=1$ example, conditional]
+BCEL also proposed a self-tuning family, beyond Horndeski~\cite{GLPV2015}, in which
+gravitational waves travel at the speed of light~\cite{BCEL2018PRL}. In their notation
+[Eqs.~(18)--(21) of Ref.~\cite{BCEL2018PRL}] its Lagrangian contains $-M^{4}Xf_2(X)$,
+$-4s_4(X)G^{\mu\nu}\varphi_\mu\varphi_\nu$ and a quartic beyond-Horndeski term with
+$f_4=-4s_4/X$. Consider their explicit example $f_2=s_4=-X^{-3/2}$, $f_4=4X^{-5/2}$, for which
+$\Leff$ is fixed by $M$ alone. Write the bare cosmological constant as $(1+\varpi)\Leff$, $\varpi>0$.
+TM's reduced large-$\ell$ symbol~\cite{TakahashiMotohashi2021}, from their class-Ia formulas as
+printed in arXiv v1/v2, then satisfies the hypotheses of Theorem~\ref{thm:lemma} with
+$W_{12}\neq0$ and
+$\det W<0$ wherever $\dd A/\dd r\ge0$, i.e.\ for $r\le\rmax$, for every $\varpi>0$ (SymPy, with
+definite signs). If that reduced symbol is the physical characteristic polynomial of this theory,
+it is hyperbolic with respect to no covector there. We have not shown this: our covariant check
+covers the BC model only, and for a theory with higher-order equations even the definition of the
+characteristic polynomial needs care. Moreover, from the same formulas the radial speed squared
+of the scalar-like mode is $\csw^{2}=4/\varpi$ at $r=\rmax$. Where the model actually self-tunes
+($\varpi\gg1$), the example is therefore in the regime $\csw^{2}\ll1$ that TM associate with strong
+coupling.
+\end{remark}
+
+%=====================================================================================
+\section{Verification}
+\label{sec:verification}
+
+The Lean statements belong to \texttt{PseudoRiemannian}, a Lean~4 library built on
+Mathlib~\cite{PseudoRiemannianLean,Lean4,Mathlib2020} (toolchain \texttt{v4.36.0}, Mathlib
+revision \texttt{fc4f59e}), at \repourl{} (software DOI: \softwaredoi). The two theorems, in the
+namespace \texttt{PseudoRiemannian.Horndeski}, are:
+\begin{itemize}
+\item \lean{laguerre_rootedQuartic_eq}: identity~\eqref{eq:laguerre} for
+$p=c\prod_{j=1}^{4}(X-r_j)$ with real $c,r_j$;
+\item \lean{not_rootedQuartic_of_neg_local_max}: a real polynomial with $p(0)<0$, $p'(0)=0$ and
+$p''(0)<0$ is not of that form.
+\end{itemize}
+Both depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. They are verified at research-branch commit \texttt{0926c31}, where the
+library build, both axiom audits and a kernel replay of every module pass. The software archive
+\softwaredoi{} contains the Lean sources of that commit.
+
+The following algebraic identities are checked in exact arithmetic with SymPy~\cite{SymPy2017}:
+\begin{itemize}
+\item from Theorem~\ref{thm:lemma}: the witness polynomial~\eqref{eq:f}, the sector edges, the
+crossing covector~\eqref{eq:crossing}, Eq.~\eqref{eq:crossingline} and case (a);
+\item from Sec.~\ref{sec:symbol}: the field-equation checks, the factorisation~\eqref{eq:factor}
+and Eqs.~\eqref{eq:Q4}--\eqref{eq:detW}; the comparison with TM's matrices; and every algebraic
+identity used for Theorem~\ref{thm:bc};
+\item the window~\eqref{eq:window} on the de~Sitter vacuum.
+\end{itemize}
+The gauge complements and the rank-7 statement are also exact, but only at the two background
+points of Sec.~\ref{sec:symbol}. Three things are checked numerically at 40 significant digits:
+the rank-6 statement on $Q_4=0$, and the witness lines at sample points with $r<\rmax$ and with
+$\rmax<r<r_*$. The rest is proved on paper only: the reduction and sector arguments of
+Theorem~\ref{thm:lemma}, the logical chain of Theorem~\ref{thm:bc}, the step from the
+factorisation to the gauge invariance of $Q_2Q_4$, and Proposition~\ref{prop:growth}.
+
+\paragraph*{Data and code availability.}
+The Lean sources are in the software archive cited above. The SymPy and mpmath scripts, with
+their logs, are in this paper's repository, \fdataurl{}, which is archived on Zenodo together
+with this preprint.
+
+%=====================================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+The results are linear and concern the principal symbol, which governs the high-frequency limit.
+A growth rate proportional to the wave number is cut off at the scale where the effective theory
+stops applying. The hyperbolicity theorems of Refs.~\cite{Reall2021,KovacsReall2020} hold at
+weak coupling, where the theory is a small deformation of Einstein--scalar theory. That is never
+the case here, at any radius and for any mass: the canonical and Horndeski contributions to the
+scalar's principal part cancel exactly (Sec.~\ref{sec:symbol}), and the scalar propagates only
+through its mixing with the metric. There is therefore no conflict with those theorems.
+
+The physical reading of our result is this. Near its horizon, in any slicing, the BC black hole
+has no hyperbolic formulation of its linear perturbations in this theory. Under the conditions
+of Sec.~\ref{sec:meaning}, its linearised Cauchy problem is ill-posed. The result is not a
+prediction of a specific growth rate. Related strong-coupling statements are in the literature.
+For a stealth subclass that does not include BC, de Rham and Zhang find infinite strong
+coupling~\cite{deRhamZhang2019}. TM discuss strong coupling for the class that includes
+BC~\cite{TakahashiMotohashi2021}.
+
+Two known features of the model fix its observational context. First,
+$\cgw^{2}=(2+u)/(2-u)\neq1$ for $u\ne0$. Second, near a small black hole
+$\csw^{2}=(2-3u)\sigma/(2-u)\gg1$, since $\sigma(r_h)=1/(\Leff r_h^{2})$. Natural next steps are:
+\begin{itemize}
+\item a covariant symbol for the beyond-Horndeski $c_T=1$ family, which would either turn the
+Remark into a theorem or refute it;
+\item the extension of Theorem~\ref{thm:lemma} to one angular variable, which we expect but have
+not proved.
+\end{itemize}
+
+%=====================================================================================
+\begin{acknowledgments}
+\emph{Use of AI systems.} The Lean library on which the formal results
+rest~\cite{PseudoRiemannianLean} was developed with substantial assistance from large language
+models. Gemini Neon (Google) drafted most of its Lean code; ChatGPT Astra~6.2 and GPT-6.3 Astra
+(OpenAI) reviewed it; OpenAI Codex drafted corrections and further proofs; and Claude Opus~5.5
+(Anthropic) drafted the additions in version~0.5.0.
+For this paper, the following were produced by Anthropic Claude models (Claude Opus~5.5, Claude
+Sonnet~5.5 and Claude Fable~5.2), working as coordinated agents under the author's direction:
+\begin{itemize}
+\item the analysis, including the covariant derivation of the principal symbol;
+\item the prose proofs;
+\item the Lean formalisation of the Laguerre step (Sec.~\ref{sec:verification});
+\item the SymPy and numerical checks;
+\item the literature searches and bibliography checks;
+\item the draft of this manuscript.
+\end{itemize}
+The principal symbol was derived from the covariant field equations without using the reduced
+symbol of Ref.~\cite{TakahashiMotohashi2021}, and compared with it afterwards. The internal
+referee reports on the results and on the manuscript were written by Claude Fable~5.2, in
+separate sessions that had not written the work. No human referee has yet seen the work.
+
+The author is responsible for the choice of problem, the definitions, the statements of the
+results and their interpretation. The Lean kernel checks the formalised statements
+(Sec.~\ref{sec:verification}) relative to the library's definitions. The prose proofs are not
+formalised. Their algebraic steps were checked by exact symbolic computation, and the proofs as
+a whole by the AI referees.
+\end{acknowledgments}
+
+\bibliography{references}
+
+\end{document}

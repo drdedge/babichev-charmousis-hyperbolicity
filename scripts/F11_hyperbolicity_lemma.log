@@ -1,0 +1,75 @@
+﻿S1  on the plane l = 0, P = Q1 Q2
+  PASS P(w, k, 0) = Q1 Q2
+S2  plane spanned by xi0 = (a, b, 0) and e_l
+  PASS P(x a, x b, y) = det(x^2 S - y^2 W)
+  PASS P(e_l + s xi0) = det(s^2 S - W)
+  PASS f(t) = s1 s2 t^2 - (s1 W22 + s2 W11) t + det W
+S3  sectors T (xi0 = dtau) and R (xi0 = drho): product of t-roots < 0 when det W < 0
+  PASS T: t1 t2 = det W/(K1 K2)
+  PASS R: t1 t2 = det W/(G1 G2)
+S4  mixed sector, edge arguments
+  PASS (M1) f(2 det W/(s1 W22)) = -det W + s2 (s1 t*^2 - W11 t*)
+  PASS (M2) f(2 det W/(s2 W11)) = -det W + s1 (s2 t*^2 - W22 t*)
+  PASS f(0) = det W
+  PASS at the edge s2 = 0: s1 = b^2 K1 (c2^2 - c1^2) != 0 for c1 != c2
+  PASS at the edge s1 = 0: s2 = b^2 K2 (c1^2 - c2^2)
+    (M1) s1 > 0, W22 > 0, det W < 0 => t* < 0 and f(t*) > 0 for |s2| < -det W/|s1 t*^2 - W11 t*|; f(0) < 0.
+    (M2) s2 > 0, W11 > 0, det W < 0 => t* < 0 and f(t*) > 0 for |s1| small; f(0) < 0.  Root t in (t*, 0).
+S5  crossing covector for (M3): Q1 = W11, Q2 = W22 at l = 1
+  PASS w_x^2 = (G1 W22 - G2 W11)/(K1 K2 (c1^2 - c2^2))
+  PASS k_x^2 = (K1 W22 - K2 W11)/(K1 K2 (c1^2 - c2^2))
+  PASS w_x^2/k_x^2 = (m G2 + W22 G1)/(m K2 + W22 K1): a mediant of c2^2 and c1^2 (m = -W11 >= 0)
+  PASS mediant - c2^2 = W22 K1 (c1^2 - c2^2)/(m K2 + W22 K1)
+  PASS c1^2 - mediant = m K2 (c1^2 - c2^2)/(m K2 + W22 K1)
+    => for c1 > c2, W22 > 0, W11 <= 0: w_x^2, k_x^2 > 0 and c2 < w_x/k_x <= c1 (= c1 iff W11 = 0).
+S6  the line xi_x + s xi0 in (M3)
+  PASS p(0) = -W12^2
+  PASS p'(0) = 0
+  PASS p''(0) = 2 alpha1 alpha2, alpha_i = 2 (K_i w_x a - G_i k_x b)
+  PASS leading coefficient of p = det S(xi0) = s1 s2
+  PASS alpha_i = 2 K_i k_x b ((w_x/k_x)(a/b) - c_i^2)
+    xi0 in sector M (s1 < 0 < s2): a/b in (c2, c1) (a, b > 0 w.l.o.g.); w_x/k_x in (c2, c1].  Then
+    (w_x/k_x)(a/b) < c1^2 and > c2^2, so alpha1 < 0 < alpha2 and p'(0)^2 - p(0) p''(0) = 2 W12^2 alpha1 alpha2 < 0.
+S7  Laguerre identity for a real-rooted quartic (the Lean lemma)
+  PASS p'^2 - p p'' = c^2 sum_i prod_{j != i} (x - r_j)^2  (>= 0)
+S8  converse: W >= 0 => hyperbolic w.r.t. dtau
+  PASS discriminant of det(T K - N) = (K1 N22 - K2 N11)^2 + 4 K1 K2 N12^2 >= 0
+    N = k^2 G + l^2 W >= 0: roots T = (w + s)^2 real with sum (K1 N22 + K2 N11)/(K1 K2) >= 0 and
+    product det N/(K1 K2) >= 0, so T >= 0 and s real.  W22 > 0 and det W >= 0 imply W11 >= 0, W >= 0.
+S9  decoupled ordered case (W12 = 0, W11 < 0, c1 > c2)
+    P = Q1' Q2', Q1' = K1 w^2 - G1 k^2 + |W11| l^2 (signature (+,-,+), time axis drho),
+    Q2' = K2 w^2 - G2 k^2 - W22 l^2 (time axis dtau); xi0 in sector M has Q1'(xi0) < 0 < Q2'(xi0): a common
+    time covector, so P is hyperbolic (product of hyperbolic polynomials).  This is the case W12 = 0 excludes.
+S10 BC model in the BCEL window (u in (-2,0) U (0,2/3)), TM functions from F10
+    (BC)
+    K11 = -16*sqrt(3)*Lambda_eff*r**(9/2)*u**2*zeta/((u - 2)*sqrt(Lambda_eff*r**3 + 3*mu))
+    K22 = -16*sqrt(3)*r**(3/2)*zeta*(3*u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu)/(3*(u - 2))
+    G11 = -16*sqrt(3)*r**(5/2)*u**2*zeta*(3*u - 2)/((u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    G22 = 16*sqrt(3)*r**(5/2)*zeta*(u + 2)*(3*u - 2)**2/((u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    W22 = 16*sqrt(3)*r**(3/2)*zeta*(u + 2)*(3*u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu)/(3*(u - 2)**2)
+    W11/(dA/dr) = 8*sqrt(3)*r**(7/2)*u**2*zeta*(3*u - 2)/((u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    W12/mu      = -24*sqrt(3)*r**(3/2)*u**2*zeta*(3*u - 2)/((u - 2)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+  PASS BC: K, G diagonal > 0, W22 > 0, W11 = -(pos) dA/dr, W12 = (nonzero) mu at 52 exact u across the window
+    W11/(dA/dr) * (2-u)^2/(u^2 zeta) = 8*sqrt(3)*r**(7/2)*(3*u - 2)/sqrt(Lambda_eff*r**3 + 3*mu)   [(3u - 2) < 0 on the window]
+    W12/mu * (2-u)^2/(u^2 zeta) = -24*sqrt(3)*r**(3/2)*(3*u - 2)/sqrt(Lambda_eff*r**3 + 3*mu)
+  PASS BC: W11/(dA/dr) has the sign of (3u - 2) (< 0 on the window)
+S11 c_T = 1 example (alpha = -3/2), Lambda_bare = (1+w) Lambda_eff, w > 0 (values from F10 PART B)
+    (c_T = 1)
+    K11 = 2097152*sqrt(3)*M**26*M_Pl2*r**(9/2)*w**2*(w + 2)/((4096*M**12 + M_Pl2**4*q_E**4*w**5)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    K22 = 134217728*sqrt(3)*M**24*M_Pl2*r**(3/2)*(w + 2)*sqrt(Lambda_eff*r**3 + 3*mu)/(3*(4096*M**12 + M_Pl2**4*q_E**4*w**5)**2)
+    G11 = 8192*sqrt(3)*M**12*M_Pl2**5*q_E**4*r**(5/2)*w**5*(w + 2)/((4096*M**12 + M_Pl2**4*q_E**4*w**5)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    G22 = 134217728*sqrt(3)*M**24*M_Pl2*r**(5/2)*(w + 2)/((4096*M**12 + M_Pl2**4*q_E**4*w**5)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    W22 = 134217728*sqrt(3)*M**24*M_Pl2*r**(3/2)*(w + 2)*sqrt(Lambda_eff*r**3 + 3*mu)/(3*(4096*M**12 + M_Pl2**4*q_E**4*w**5)**2)
+    W11/(dA/dr) = -4096*sqrt(3)*M**12*M_Pl2**5*q_E**4*r**(7/2)*w**5*(w + 2)/((4096*M**12 + M_Pl2**4*q_E**4*w**5)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+    W12/mu      = 12288*sqrt(3)*M**12*M_Pl2**5*q_E**4*r**(3/2)*w**5*(w + 2)/((4096*M**12 + M_Pl2**4*q_E**4*w**5)**2*sqrt(Lambda_eff*r**3 + 3*mu))
+  PASS c_T = 1: K, G > 0, W22 > 0, W11/(dA/dr) < 0, W12/mu != 0 (all w > 0)
+N12 40-digit witness lines on BCEL Fig. 2 parameters (zeta = 1, beta = -1, u = -1, Lambda_eff = 1/2)
+    r = 0.0095:  max|Im root| on witness lines  T 135.0  R 1.11  M 0.0186
+    r = 0.05:  max|Im root| on witness lines  T 11.2  R 0.486  M 0.0373
+    r = 0.2:  max|Im root| on witness lines  T 1.29  R 0.256  M 0.0635
+    r = 0.304074:  max|Im root| on witness lines  T 0.456  R 0.233  M 0.0841
+    r = 0.31:  max|Im root| on witness lines  T 0.417  R 0.233  M 2.07e+4
+    r = 0.33:  max|Im root| on witness lines  T 0.275  R 0.232  M 4.42e+4
+    r = 0.345:  max|Im root| on witness lines  T 0.125  R 0.233  M 5.57e+4
+  PASS every sector has a witness line with non-real roots at r < r_max and r_max < r < r* (N)
+ALL CHECKS PASSED

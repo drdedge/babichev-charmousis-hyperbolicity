@@ -1,0 +1,103 @@
+﻿PART 1: field equations (KYY 1105.5723 (B.2), (B.4); scalar equation derived)
+  generic static field equations built  (1s)
+  background residuals: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  PASS (a) BC self-tuned SdS solves all 10 calE_mn = 0 and E_phi = 0 identically (exact)
+  PASS     (non-vacuity: with Lambda = zeta (2-u) Lambda_eff instead, calE_rr != 0)
+  PASS (a') off-shell (h, f, c, psi arbitrary): reduced-action EL = KYY expression, component tt
+  PASS (a') off-shell (h, f, c, psi arbitrary): reduced-action EL = KYY expression, component rr
+  PASS (a') off-shell (h, f, c, psi arbitrary): reduced-action EL = KYY expression, component thth
+  PASS (a') off-shell (h, f, c, psi arbitrary): reduced-action EL = KYY expression, component phi
+  (10s)
+  PASS (b) k = 0 FLRW: calE_tt = -E/2, E = 2 eta X + 2 Lambda - 6 zeta H^2 + 18 beta H^2 X  (F09)
+PART 2: principal symbol at a generic point (orthonormal frame)
+  PASS generic Riemann has the algebraic symmetries (first Bianchi identity)
+  PASS (i) gauge kernel: P(xi)(xi X + X xi, 0) = 0 (all 11 rows, generic background)
+  PASS (ii) principal Bianchi identity xi_m P^{mn}(xi)(t, psihat) = 0 for all t, psihat (generic background)
+  PASS (iii) self-adjointness: symbol of (-calE^mn, 2 E_phi) w.r.t. (h_mn, dphi) is symmetric (generic background)
+  (14s)
+PART 3: Lemaitre orthonormal frame, 7x7 reduction
+  PASS Lemaitre frame is orthonormal; e_tau = -grad(phi)/q
+  PASS e_rho is along +d_rho (TM (2.9)): d_rho = sqrt(1-A) e_rho
+  frame data: phi_a = [q, 0, 0, 0] ; phi_ab diag = [0, q*(Lambda_eff*r**2 - s**2)/(2*r*s), q*s/r, q*s/r]
+  dA/dr = -(Lambda_eff*r**2 - s**2)/r ; R_trtr = -s**2/r**2 ; R_tth tth = -(Lambda_eff*r**2 - s**2)/(2*r**2) ; R_rth rth = (Lambda_eff*r**2 - s**2)/(2*r**2) ; R_thph thph = s**2/r**2
+  PASS frame data: phi_a = (q,0,0,0); phi_ab = diag(0, -q A_r/(2s), q s/r, q s/r) (A_r = dA/dr)
+  PASS GR: scalar row and column vanish identically (no scalar dynamics)
+  GR 6x6 det (t_ij; E_ij) = -omega**8*zeta**6*(k_rho**2 + k_theta**2 - omega**2)**2/32
+  PASS GR: det(6x6) = -zeta^6 omega^8 (xi.xi)^2 / 32: two graviton polarisations on the light cone, rest omega^8
+  GR + minimally coupled scalar: 7x7 det = Lambda_eff*omega**8*zeta**6*(k_rho**2 + k_theta**2 - omega**2)**3/32
+  (18s)
+  PASS BC: even (t_rr, t_rth, t_thth, t_phph, psi) and odd (t_rph, t_thph) blocks decouple (k_phi = 0)
+  odd 2x2 det = omega**2*zeta**2*(u - 2)*(k_rho**2*u + 2*k_rho**2 + k_theta**2*u + 2*k_theta**2 + omega**2*u - 2*omega**2)/16
+  even 5x5 det = omega**6*u**2*zeta**5*(u - 2)*(Lambda_eff**2*k_theta**4*r**4*u**2 + 6*Lambda_eff*k_rho**2*k_theta**2*r**2*s**2*u**2 + 8*Lambda_eff*k_rho**2*k_theta**2*r**2*s**2*u - 8*Lambda_eff*k_rho**2*k_theta**2*r**2*s**2 - 4*Lambda_eff*k_rho**2*omega**2*r**2*s**2*u**2 + 16*Lambda_eff*k_rho**2*omega**2*r**2*s**2 + 8*Lambda_eff*k_theta**4*r**2*s**2*u - 8*Lambda_eff*k_theta**4*r**2*s**2 + 2*Lambda_eff*k_theta**2*omega**2*r**2*s**2*u**2 - 16*Lambda_eff*k_theta**2*omega**2*r**2*s**2*u + 24*Lambda_eff*k_theta**2*omega**2*r**2*s**2 - 4*Lambda_eff*omega**4*r**2*s**2*u**2 + 16*Lambda_eff*omega**4*r**2*s**2*u - 16*Lambda_eff*omega**4*r**2*s**2 + 12*k_rho**4*s**4*u**2 + 16*k_rho**4*s**4*u - 16*k_rho**4*s**4 + 6*k_rho**2*k_theta**2*s**4*u**2 + 8*k_rho**2*k_theta**2*s**4*u - 8*k_rho**2*k_theta**2*s**4 + 12*k_rho**2*omega**2*s**4*u**2 - 32*k_rho**2*omega**2*s**4*u + 16*k_rho**2*omega**2*s**4 + 3*k_theta**4*s**4*u**2 - 8*k_theta**4*s**4*u + 8*k_theta**4*s**4 - 6*k_theta**2*omega**2*s**4*u**2 + 16*k_theta**2*omega**2*s**4*u - 8*k_theta**2*omega**2*s**4)/(128*q**2*r**2*s**2)   (21s)
+  odd: omega^2 x [(k_rho**2*u + 2*k_rho**2 + k_theta**2*u + 2*k_theta**2 + omega**2*u - 2*omega**2, 1)]
+  even: omega^6 x [(4, 1)]
+  PASS odd block: omega^2 x one quadratic factor; even block: omega^6 x one quartic factor (physical degree 6)
+  odd quadratic (normalised): k_rho**2*(u + 2)/(u - 2) + k_theta**2*(u + 2)/(u - 2) + omega**2
+  PASS odd quadratic = omega^2 - c_GW^2 (k_rho^2 + k_theta^2), c_GW^2 = F2/(F2+q^2 A1) = (2+u)/(2-u) (TM (3.13),(3.14) [HTML (25),(26)])
+  even quartic (normalised) monomials (omega, k_rho, k_theta):
+      (4, 0, 0) : 1
+      (2, 2, 0) : (Lambda_eff*r**2*u + 2*Lambda_eff*r**2 - 3*s**2*u + 2*s**2)/(Lambda_eff*r**2*(u - 2))
+      (2, 0, 2) : -(Lambda_eff*r**2*u - 6*Lambda_eff*r**2 - 3*s**2*u + 2*s**2)/(2*Lambda_eff*r**2*(u - 2))
+      (0, 4, 0) : -s**2*(u + 2)*(3*u - 2)/(Lambda_eff*r**2*(u - 2)**2)
+      (0, 2, 2) : -(u + 2)*(3*u - 2)*(Lambda_eff*r**2 + s**2)/(2*Lambda_eff*r**2*(u - 2)**2)
+      (0, 0, 4) : -(Lambda_eff**2*r**4*u**2 + 8*Lambda_eff*r**2*s**2*u - 8*Lambda_eff*r**2*s**2 + 3*s**4*u**2 - 8*s**4*u + 8*s**4)/(4*Lambda_eff*r**2*s**2*(u - 2)**2)
+  PASS even quartic is even in omega and in k_rho separately (no omega k_rho cross terms)
+  (21s)
+PART 4: comparison with TM (4.22), (4.23), (4.27) [HTML (51), (52), (56)] as printed (F10 symbol_matrices)
+  TM (4.26) c_SW^2 = s**2*(3*u - 2)/(Lambda_eff*r**2*(u - 2))
+  PASS radial (k_theta = 0) part = (x - c_SW^2 y)(x - c_GW^2 y): TM (4.25), (4.26) [HTML (54), (55)] radial speeds reproduced
+  PASS the covariant quartic has exactly the TM form (all 6 monomials matched by w1, w2, W12^2)
+  covariant: What11/Khat11 = (3*u - 2)*(Lambda_eff*r**2 - s**2)/(2*Lambda_eff*r**2*(u - 2))
+  covariant: What22/Khat22 = -(u + 2)/(u - 2)
+  covariant: What12^2/(Khat11 Khat22) = u**2*(Lambda_eff*r**2 - 3*s**2)**2/(4*Lambda_eff*r**2*s**2*(u - 2)**2)
+  TM printed: What11/Khat11 = (3*u - 2)*(Lambda_eff*r**2 - s**2)/(2*Lambda_eff*r**2*(u - 2)) ; What22/Khat22 = -(u + 2)/(u - 2) ; What12^2/(K11 K22) = u**2*(Lambda_eff*r**2 - 3*s**2)**2/(4*Lambda_eff*r**2*s**2*(u - 2)**2)
+  PASS TM radial part (Khat, Ghat from TM (4.22)/(4.27)) agrees with the covariant radial part
+  PASS What22/Khat22 (graviton-like angular entry): covariant = TM (4.23) as printed
+  ratio covariant/TM-printed: W11 -> 1 ; W12^2 -> 1
+  PASS What11 (scalar-like angular entry): covariant = TM (4.23) as printed
+  PASS What12^2: covariant = TM (4.23) as printed (W12 with ' = d/d rho)
+  PASS FULL even quartic: covariant = P_TM with TM (4.23) [HTML (52)] as printed
+  PASS mu = 0 (de Sitter, s^2 = Lambda_eff r^2/3): covariant quartic = (x - c_s^2 |k|^2)(x - c_GW^2 |k|^2), c_s^2 = (2-3u)/(3(2-u)) (F09): isotropic
+  test W12 with d/dr (W12^2 / (1-A)): equal to covariant: False
+  PASS alternative W12 normalisation (W12 with d/dr (W12^2 / (1-A))) is EXCLUDED by the covariant symbol
+  test W12^2 x (1-A): equal to covariant: False
+  PASS alternative W12 normalisation (W12^2 x (1-A)) is EXCLUDED by the covariant symbol
+  PASS alternative W11 with factor rA'/sqrt(1-A) (= printed x sqrt(1-A)) is EXCLUDED by the covariant symbol
+  PASS alternative W11 = printed / sqrt(1-A) is EXCLUDED by the covariant symbol
+  PASS c_SW^2 (TM (4.26)) as a function of r agrees with the covariant radial root
+  PASS Psi (F2+q^2A1)/(16 Phi^2) = Lambda_eff u^2/(4 (2-3u)^2) on BC
+  TM (4.29) with A' = dA/drho, c' = d/drho: equals covariant F(x): False
+  TM (4.29) with A' = dA/drho, c' = d/dr: equals covariant F(x): False
+  TM (4.29) with A' = dA/dr, c' = d/drho: equals covariant F(x): True
+  PASS TM (4.29) is correct iff the first-bracket A' is read as dA/dr and (c_SW^2)' as d/drho
+  TM (4.29) with A' = dA/dr, c' = d/dr: equals covariant F(x): False
+  (46s)
+PART 5: det What / (Khat11 Khat22) = c_theta,+^2 c_theta,-^2
+  det What/(K11 K22) (covariant) = -(Lambda_eff**2*r**4*u**2 + 8*Lambda_eff*r**2*s**2*u - 8*Lambda_eff*r**2*s**2 + 3*s**4*u**2 - 8*s**4*u + 8*s**4)/(4*Lambda_eff*r**2*s**2*(u - 2)**2)
+  What11/Khat11 / (dA/dr) = -(3*u - 2)/(2*Lambda_eff*r*(u - 2))
+  with s^2 = Le r^2 (1 + d) (dA/dr > 0 <=> d > 0): -(3*d**2*u**2 - 8*d**2*u + 8*d**2 + 6*d*u**2 - 8*d*u + 8*d + 4*u**2)/(4*(d + 1)*(u - 2)**2)
+    u = -19/10 : -(3403*d**2 + 4486*d + 1444)/(6084*(d + 1))
+    u = -1 : -(19*d**2 + 22*d + 4)/(36*(d + 1))
+    u = -1/3 : -(99*d**2 + 102*d + 4)/(196*(d + 1))
+    u = 1/10 : -(723*d**2 + 726*d + 4)/(1444*(d + 1))
+    u = 1/2 : -(19*d**2 + 22*d + 4)/(36*(d + 1))
+    u = 13/20 : -(1627*d**2 + 2134*d + 676)/(2916*(d + 1))
+  Fig. 2: numerator of det What/(K11 K22) as a function of r: 312500000000000000000000*r**6 + 8812370221250000000000*r**3 - 944319686023105091251
+  N: r_max (dA/dr = 0) = 0.304378685762366 ; r* (det What = 0) = 0.349388803114344003208959050006
+  N: positive real roots of the numerator polynomial: [0.349388803114344003208959050006]
+  PASS N: r* = 0.349388803114344 (F10, printed TM (4.23)) confirmed
+  -numerator(det What) / (Lambda_eff r^2)^2 in sigma: sigma**2*(3*u**2 - 8*u + 8) + sigma*(8*u - 8) + u**2
+  PASS det What = 0 <=> (3u^2-8u+8) sigma^2 + 8(u-1) sigma + u^2 = 0
+  PASS 3u^2-8u+8 > 0 and 6u^2-8u+8 > 0 for all real u (negative discriminants): det What < 0 wherever sigma >= 1, u != 0
+  PASS sigma* = [4(1-u) + sqrt(16 - 32u + 8u^2 + 8u^3 - 3u^4)]/(3u^2 - 8u + 8) is a root
+  u = -1: sigma* = 3*sqrt(5)/19 + 8/19 ; other root 8/19 - 3*sqrt(5)/19 < 1/3 (outside)
+  exact (u = -1): r*^3 = 57 mu / (Lambda_eff (5 + 9 sqrt 5)) = (-35249480885 + 63449065593*sqrt(5))/2500000000000 ; r* = 0.34938880311434400321
+  PASS exact r* (u = -1) = [57 mu/(Lambda_eff (5 + 9 sqrt5))]^(1/3) agrees with the numerical root
+    N: u = -19/10  sigma* = 0.441440967120
+    N: u = -1  sigma* = 0.774115996447
+    N: u = -1/2  sigma* = 0.919860362251
+    N: u = 1/10  sigma* = 0.994459791046
+    N: u = 1/2  sigma* = 0.774115996447
+    N: u = 13/20  sigma* = 0.465004896749
+total time 46s
+ALL CHECKS PASSED

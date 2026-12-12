@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*Notes.bib
+*.synctex.gz
+__pycache__/
+
+# script logs are part of the record
+!scripts/*.log
