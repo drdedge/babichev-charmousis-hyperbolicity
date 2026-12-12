@@ -29,6 +29,27 @@
 \newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25128119}{10.5281/zenodo.25128119}}
 \newcommand{\fdataurl}{\url{https://github.com/drdedge/babichev-charmousis-hyperbolicity}}
 
+% apsrev4-2 always enables jnrlst for non-reversed author names, but REVTeX writes the BibTeX
+% control entry without it, so BibTeX issues a dependency warning. Declaring the flag (author
+% code 48 instead of 08) gives the same bibliography without the warning.
+\makeatletter
+\def\@bibdataout@aps{%
+ \immediate\write\@bibdataout{%
+  @CONTROL{%
+   apsrev42Control%
+   \longbibliography@sw{%
+    ,author="48",editor="1",pages="0",title="0",year="1"%
+   }{%
+    ,author="48",editor="1",pages="0",title="",year="1"%
+   }%
+  }%
+ }%
+ \if@filesw
+  \immediate\write\@auxout{\string\citation{apsrev42Control}}%
+ \fi
+}%
+\makeatother
+
 \begin{document}
 
 \title{The near-horizon gradient instability of the Babichev--Charmousis black hole
@@ -37,7 +58,7 @@ is a loss of hyperbolicity in every slicing}
 \author{David S. Edgeley}
 \affiliation{Independent Researcher}
 
-\date{\today}
+\date{12 December 2026}
 
 \begin{abstract}
 Even-parity perturbations of the Babichev--Charmousis black hole, a Schwarzschild--de~Sitter
@@ -252,6 +273,7 @@ K_1U-G_1V=W_{11},\qquad K_2U-G_2V=W_{22}
 for $U,V$. The determinant is $K_1K_2(c_1^{2}-c_2^{2})>0$, and with $m=-W_{11}\ge0$,
 \begin{align*}
 U&=\frac{mG_2+W_{22}G_1}{K_1K_2(c_1^{2}-c_2^{2})}>0,\\
+V&=\frac{mK_2+W_{22}K_1}{K_1K_2(c_1^{2}-c_2^{2})}>0,\\
 \frac{U}{V}&=\frac{mG_2+W_{22}G_1}{mK_2+W_{22}K_1}\in(c_2^{2},c_1^{2}].
 \end{align*}
 Let $\xi_\times=(\sqrt U,\sqrt V,\mathbf{e})$; the positive square roots are chosen to match
@@ -467,27 +489,29 @@ window, $\sigma_*\to1/3$.
   xmin=-2,xmax=0.6667,ymin=0.3,ymax=2.2,
   xlabel={$u=\beta q^{2}/\zeta$},ylabel={$\sigma=(1-A)/(\Leff r^{2})$},
   tick label style={font=\footnotesize},label style={font=\footnotesize},
-  legend style={font=\scriptsize,draw=none,fill=none,at={(0.98,0.98)},anchor=north east},
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west},
   legend cell align=left]
 \addplot[name path=star,black,thick,domain=-1.9999:0.6666,samples=300]
   {(4*(1-x)+(2-x)*sqrt(max((2-3*x)*(2+x),0)))/(3*x^2-8*x+8)};
 \addlegendentry{$\sigma_*(u)$}
 \addplot[black,dashed,domain=-2:0.6667] {1};
 \addlegendentry{$\sigma=1$ ($r=\rmax$)}
-\addplot[black,dotted,thick,domain=0.0001:0.4,samples=100] {(2+x)/(2-3*x)};
-\addlegendentry{$\csw=\cgw$}
+\addplot[black,dotted,thick,domain=-0.6666:0.4,samples=150] {(2+x)/(2-3*x)};
+\addlegendentry{$\csw=\cgw$ ($\sigma=\sigma_{\mathrm{eq}}$)}
 \addplot[name path=top,draw=none,domain=-2:0.6667] {2.2};
 \addplot[gray!25] fill between[of=star and top];
 \addplot[gray,thin,domain=-2:0.6667] {1/3};
-\node[font=\scriptsize,align=center] at (axis cs:-1.2,1.55) {not hyperbolic\\($r<r_*$)};
+\node[font=\scriptsize,align=center] at (axis cs:-1.2,1.3) {not hyperbolic\\($r<r_*$)};
 \node[font=\scriptsize] at (axis cs:-1.2,0.45) {hyperbolic};
 \end{axis}
 \end{tikzpicture}
 \caption{The non-hyperbolic region of Theorem~\ref{thm:bc} (shaded), $\sigma>\sigma_*(u)$, across
 the window~\eqref{eq:window}. Since $\sigma$ decreases from $+\infty$ at $r\to0$ to $1/3$ at
-$r\to\infty$, this is the interval $0<r<r_*$. Above the dotted curve ($u>0$), and above
-$\sigma=1$ for $u<0$, the ordered-sector step~\eqref{eq:crossingline} of
-Theorem~\ref{thm:lemma} applies.}
+$r\to\infty$, this is the interval $0<r<r_*$. The dotted curve,
+$\sigma_{\mathrm{eq}}=(2+u)/(2-3u)$ for $-2/3<u<2/3$, is where $\csw=\cgw$ and $Q_4$ factorises
+(Sec.~\ref{sec:meaning}); it lies in the hyperbolic region for $u<0$ and in the non-hyperbolic
+region for $u>0$. Above it for $u>0$, and above $\sigma=1$ for $u<0$, the ordered-sector
+step~\eqref{eq:crossingline} of Theorem~\ref{thm:lemma} applies.}
 \label{fig:region}
 \end{figure}
 
@@ -574,9 +598,17 @@ The characteristic set $\{Q_2Q_4=0\}$ is covariant, and $\det W=0$ means that a 
 tangent to the sphere is characteristic, which no re-slicing of the $(\tau,\rho)$ plane
 changes. When the symbol factorises, failure of hyperbolicity implies failure of BCEL's cone
 condition~\cite{BCEL2018PRD} and of the common-time condition of
-Ref.~\cite{SawickiTrenklerVikman2024}. The BC symbol, however, is coupled at principal order. At
-the single radius where $\csw=\cgw$ ($u>0$) it factorises; elsewhere those criteria are not
-defined, and Theorem~\ref{thm:lemma} replaces them.
+Ref.~\cite{SawickiTrenklerVikman2024}. The BC symbol, however, is coupled at principal order.
+By Eq.~\eqref{eq:coeffs}, $\csw=\cgw$ exactly at
+$\sigma_{\mathrm{eq}}=(2+u)/(2-3u)$, which exceeds $1/3$, and so occurs at a single radius, if
+and only if $-2/3<u<2/3$; for $-2<u\le-2/3$ one has $\csw>\cgw$ at every radius. At
+$\sigma_{\mathrm{eq}}$, $Q_4=\prod_{\pm}(x-\cgw^{2}y-\lambda_\pm z)$, where $\lambda_\pm$ are
+the eigenvalues of $W$, which are real and distinct there; so $Q_4$ factorises into two distinct
+real quadratics. Since $N(\sigma_{\mathrm{eq}})=4u(u-2)^{2}(3u+4)/(3u-2)^{2}$ has the sign of
+$u$, this radius lies in the non-hyperbolic region for $0<u<2/3$
+($\sigma_{\mathrm{eq}}>1>\sigma_*$) and in the hyperbolic region for $-2/3<u<0$
+($1/3<\sigma_{\mathrm{eq}}<\sigma_*<1$). At every other radius those criteria are not defined,
+and Theorem~\ref{thm:lemma} replaces them.
 
 \begin{remark}[a $c_T=1$ example, conditional]
 BCEL also proposed a self-tuning family, beyond Horndeski~\cite{GLPV2015}, in which
@@ -613,9 +645,10 @@ $p=c\prod_{j=1}^{4}(X-r_j)$ with real $c,r_j$;
 $p''(0)<0$ is not of that form.
 \end{itemize}
 Both depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. They are verified at research-branch commit \texttt{0926c31}, where the
-library build, both axiom audits and a kernel replay of every module pass. The software archive
-\softwaredoi{} contains the Lean sources of that commit.
+\texttt{Quot.sound}. They are verified at release \texttt{v0.5.0-research.0926c31} (commit
+\texttt{00854a6}) of that repository, where the library build, both axiom audits and a kernel
+replay of every module pass. The software archive \softwaredoi{} contains the Lean sources of that
+release.
 
 The following algebraic identities are checked in exact arithmetic with SymPy~\cite{SymPy2017}:
 \begin{itemize}
